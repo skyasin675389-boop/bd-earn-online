@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BD Earn Online</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+    body{background:#f1f5f9;color:#111827}
+    .app{max-width:480px;min-height:100vh;margin:auto;padding:20px}
+    .header{text-align:center;padding:20px 0}
+    .logo{width:75px;height:75px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;margin:auto;font-size:25px;font-weight:bold}
+    h1{margin-top:12px;font-size:25px}.subtitle{color:#64748b;margin-top:5px}
+    .balance{background:#fff;border-radius:20px;padding:25px;text-align:center;margin-top:15px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+    .balance-title{color:#64748b;font-size:15px}.coins{font-size:42px;font-weight:bold;margin:8px 0;color:#16a34a}.coin-text{color:#64748b}
+    .card{background:#fff;border-radius:18px;padding:20px;margin-top:15px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+    .card h2{font-size:19px;margin-bottom:8px}.card p{color:#64748b;line-height:1.5}
+    button{width:100%;border:0;border-radius:14px;padding:15px;margin-top:15px;font-size:17px;font-weight:bold;cursor:pointer}
+    .watch-btn{background:#16a34a;color:#fff}.withdraw-btn{background:#2563eb;color:#fff}
+    button:disabled{background:#94a3b8;cursor:not-allowed}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+    .stat{background:#fff;border-radius:16px;padding:18px;text-align:center}
+    .stat-number{font-size:24px;font-weight:bold;margin-bottom:5px}.stat-label{color:#64748b;font-size:13px}
+    .footer{text-align:center;color:#94a3b8;font-size:12px;margin:25px 0}
+    .message{display:none;background:#dcfce7;color:#166534;padding:12px;border-radius:12px;text-align:center;margin-top:15px}
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo">BD</div>
+    <h1>BD Earn Online</h1>
+    <div class="subtitle">বিজ্ঞাপন দেখে কয়েন সংগ্রহ করুন</div>
+  </div>
+
+  <div class="balance">
+    <div class="balance-title">আপনার ব্যালেন্স</div>
+    <div class="coins" id="balance">0</div>
+    <div class="coin-text">Coins</div>
+  </div>
+
+  <div class="card">
+    <h2>📺 Watch Advertisement</h2>
+    <p>একটি বিজ্ঞাপন সম্পূর্ণ দেখলে আপনি পাবেন <strong>১০ কয়েন</strong>।</p>
+    <button class="watch-btn" id="watchAdBtn" onclick="watchAd()">📺 Watch Ad +10 Coins</button>
+    <div class="message" id="message">🎉 অভিনন্দন! ১০ কয়েন যোগ হয়েছে।</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-number" id="adsWatched">0</div>
+      <div class="stat-label">Ads Watched</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">10</div>
+      <div class="stat-label">Coins / Ad</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💸 Withdraw</h2>
+    <p>কমপক্ষে ১০০ কয়েন হলে withdrawal request করা যাবে।</p>
+    <button class="withdraw-btn" onclick="withdraw()">💸 Withdraw</button>
+  </div>
+
+  <div class="footer">BD Earn Online © 2026</div>
+</div>
+
+<script>
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  let balance = Number(localStorage.getItem("bd_balance") || 0);
+  let adsWatched = Number(localStorage.getItem("bd_ads") || 0);
+
+  function updateUI() {
+    document.getElementById("balance").innerText = balance;
+    document.getElementById("adsWatched").innerText = adsWatched;
+  }
+
+  function watchAd() {
+    const button = document.getElementById("watchAdBtn");
+    const message = document.getElementById("message");
+    button.disabled = true;
+    button.innerText = "⏳ বিজ্ঞাপন চলছে...";
+
+    setTimeout(() => {
+      balance += 10;
+      adsWatched += 1;
+      localStorage.setItem("bd_balance", balance);
+      localStorage.setItem("bd_ads", adsWatched);
+      updateUI();
+      message.style.display = "block";
+      button.disabled = false;
+      button.innerText = "📺 Watch Ad +10 Coins";
+      setTimeout(() => message.style.display = "none", 3000);
+    }, 5000);
+  }
+
+  function withdraw() {
+    if (balance < 100) {
+      alert("❌ Withdrawal করতে কমপক্ষে ১০০ কয়েন প্রয়োজন।");
+      return;
+    }
+    alert("✅ Withdrawal system পরবর্তী ধাপে যুক্ত করা হবে।");
+  }
+
+  updateUI();
+</script>
+</body>
+</html>
